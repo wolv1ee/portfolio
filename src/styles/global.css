@@ -7,8 +7,8 @@
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-hover: rgba(255, 255, 255, 0.18);
   --color-text: #ffffff;
-  --color-text-muted: #dadada;
-  --color-text-faint: #444444;
+  --color-text-muted: #b8b8b8; /* body text: one clear step below headings */
+  --color-text-faint: #7d7d7d; /* dates, labels, captions: readable (about 4.8:1 on the background) */
   --color-accent: #ffb000;
 
   --font-display: "Share Tech Mono", monospace;
@@ -36,7 +36,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body { @apply bg-bg text-text font-body text-base overflow-x-hidden; }
 }
 
@@ -116,7 +116,7 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
   }
 
   /* Section layout */
-  .section { @apply px-12 py-32 max-w-[1200px] mx-auto; }
+  .section { @apply px-12 py-24 max-w-[1200px] mx-auto; }
   .section-label { @apply font-mono text-xs text-accent tracking-widest uppercase mb-3 flex items-center gap-3; }
   .section-label::before { content: ''; @apply w-6 h-px bg-accent; }
   .section-sub { @apply text-text-muted max-w-lg mb-16 text-base; }
@@ -183,6 +183,7 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
     animation: grid-drift 3s linear infinite;
   }
   @keyframes grid-drift { from { background-position: 0 0, 0 0; } to { background-position: 0 48px, 0 0; } }
+  #hero h1 { @apply mb-8; }
   .hero-sub { @apply text-lg text-text-muted max-w-md mb-6; }
   .hero-sub strong { @apply text-text font-medium; }
   .hero-role { @apply font-mono text-base text-accent mb-12 min-h-[1.6em]; }
@@ -204,7 +205,7 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
   .terminal-bar { @apply bg-[rgba(26,26,26,0.6)] px-3.5 py-2.5 flex items-center gap-1 border-b border-white/10 rounded-t-lg; }
   .t-dot { @apply w-3 h-3 rounded-full; }
   .t-title { @apply ml-2 text-text-faint text-xs tracking-wide; }
-  .terminal-body { @apply p-4 min-h-[350px] max-h-[380px] flex flex-col gap-1.5 overflow-y-auto; }
+  .terminal-body { @apply p-4 min-h-[240px] max-h-[300px] flex flex-col gap-1.5 overflow-y-auto; }
   .t-line { @apply text-text-muted leading-[1.6]; }
   .t-prompt { @apply text-accent mr-1.5; }
   .t-cmd { @apply text-text; }
@@ -251,17 +252,17 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
   .skills-list.reveal.visible span:nth-child(10) { transition-delay: 360ms; }
 
   /* Certifications: achievement cards */
-  .certs-grid { @apply grid grid-cols-2 gap-4; }
+  .certs-grid { @apply grid grid-cols-3 gap-4; }
   .cert-card {
-    @apply relative flex flex-row items-center gap-4 bg-bg2 border border-border rounded-xl p-6 pr-24 no-underline text-text transition-all duration-200;
+    @apply relative flex flex-row items-center gap-4 bg-bg2 border border-border rounded-xl p-5 no-underline text-text transition-all duration-200;
   }
   .cert-card:hover { @apply bg-bg3 border-accent; box-shadow: 4px 4px 0 0 var(--color-accent); }
-  .cert-icon-img { @apply w-[68px] h-[68px] object-contain bg-white border-2 border-border rounded-lg p-1.5 transition-colors duration-200; }
+  .cert-icon-img { @apply w-[64px] h-[64px] shrink-0 object-contain bg-white border-2 border-border rounded-lg p-1.5 transition-colors duration-200; }
   .cert-card:hover .cert-icon-img { @apply border-accent/60; }
   .cert-body { @apply flex-1; }
-  .cert-name { @apply font-display text-base text-text font-semibold; }
+  .cert-name { @apply font-display text-base leading-snug text-text font-semibold; }
   .cert-issuer { @apply font-mono text-xs text-accent mt-1; }
-  .cert-status { @apply absolute top-5 right-5 flex items-center gap-2 font-mono text-xs text-accent tracking-wide; }
+  .cert-status { @apply flex items-center gap-2 font-mono text-xs text-text-faint tracking-wide mt-2; }
   .cert-status-dot { @apply w-2 h-2 rounded-full bg-accent; animation: pulse-dot 1.6s ease-in-out infinite; }
   @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
@@ -276,7 +277,7 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
   .exp-bullets { @apply list-none flex flex-col gap-1.5; }
   .exp-bullets li { @apply text-sm text-text-muted leading-[1.6] pl-4 relative; }
   .exp-bullets li::before { content: '→'; @apply absolute left-0 text-accent text-xs; }
-  .exp-logo { @apply w-[124px] h-[124px] object-contain bg-white border-2 border-border rounded-lg p-2.5 block transition-colors duration-200; }
+  .exp-logo { @apply w-[96px] h-[96px] object-contain bg-white border-2 border-border rounded-lg p-2.5 block transition-colors duration-200; }
   .exp-item:hover .exp-logo { @apply border-accent/60; }
 
   /* Home page featured project */
@@ -380,6 +381,10 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
   }
 }
 
+@media (max-width: 1024px) {
+  .certs-grid { @apply grid-cols-2; }
+}
+
 @media (max-width: 768px) {
   nav { @apply px-4 py-3; }
   .nav-logo { @apply text-sm whitespace-nowrap; }
@@ -393,7 +398,12 @@ html { scrollbar-color: var(--color-bg3) var(--color-bg); scrollbar-width: thin;
   .projects-grid-home,
   .projects-grid-full { @apply grid-cols-1; }
   .project-card-home { @apply col-span-1 grid-cols-1; }
-  .exp-item { @apply grid-cols-1 gap-2; }
+  .exp-item { @apply grid-cols-1 gap-4 p-5; }
+  .exp-left { @apply flex-row items-center gap-3; }
+  .exp-left a { @apply order-first; }
+  .exp-logo { @apply w-12 h-12 p-1.5; }
+  .exp-date { @apply text-left; }
+  .hero-cta .btn { @apply flex-1 basis-full justify-center; }
   .certs-grid { @apply grid-cols-1; }
   .blog-item { @apply grid-cols-1 gap-2; }
   .blog-tag { @apply self-auto; }
